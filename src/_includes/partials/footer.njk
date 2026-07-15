@@ -1,0 +1,39 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__about">
+      <a href="{{ site.url }}/" class="site-header__brand" style="border:0;">
+        {% include "partials/logo.njk" %}
+        <span class="site-header__title">
+          <strong>{{ site.shortTitle }}</strong>
+          <small>{{ site.url | replace("https://www.","") }}</small>
+        </span>
+      </a>
+      <p>{{ site.description }}</p>
+    </div>
+    <div class="site-footer__sections">
+      {% for s in sections %}
+        {% set sectionItems = collections[s.slug] %}
+        <div>
+          <h3>{{ s.short }}</h3>
+          <ul>
+            <li><a href="{{ site.url }}{{ s.url }}">{{ s.title }}</a></li>
+            {% for item in sectionItems | default([]) %}
+              {% set depth = (item.url | replace(s.url, '')).split('/') | length %}
+              {% if item.url != s.url and depth <= 2 %}
+                <li><a href="{{ site.url }}{{ item.url }}">{{ item.data.title or item.data.page.fileSlug | replace('-', ' ') }}</a></li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="site-footer__base">
+    <span>&copy; {{ "now" | readableDate | replace(",", "") | replace(" ", " ") }} &mdash; {{ site.shortTitle }}</span>
+    <a class="site-footer__social" href="{{ site.github }}" aria-label="{{ site.shortTitle }} on GitHub" target="_blank" rel="noopener me">
+      {% set icon = "github" %}{% include "partials/icons.njk" %}
+      <span>GitHub</span>
+    </a>
+    <span>{{ site.url | replace("https://www.","") }}</span>
+  </div>
+</footer>

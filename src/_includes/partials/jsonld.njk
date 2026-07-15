@@ -1,0 +1,92 @@
+{%- set crumbs = page.url | breadcrumb -%}
+{%- set isHome = (page.url == '/') -%}
+{%- set isContent = (page.url and page.url.startsWith('/') and not isHome) -%}
+{%- set canonical = site.url ~ page.url -%}
+{%- set ogImage = site.url ~ '/assets/img/og-image.png' -%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "url": "{{ site.url }}/",
+      "name": {{ site.title | dump | safe }},
+      "description": {{ site.description | dump | safe }},
+      "publisher": { "@id": "{{ site.url }}/#org" },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "Organization",
+      "@id": "{{ site.url }}/#org",
+      "name": {{ site.shortTitle | dump | safe }},
+      "url": "{{ site.url }}/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{ site.url }}/assets/img/icon-512.png",
+        "width": 512,
+        "height": 512
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "{{ site.url }}/#owner",
+      "name": {{ site.author | dump | safe }},
+      "url": "{{ site.github }}"
+    }{% if crumbs and crumbs.length %},
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{ canonical }}#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "{{ site.url }}/"
+        }{% for c in crumbs %},
+        {
+          "@type": "ListItem",
+          "position": {{ loop.index + 1 }},
+          "name": {{ c.label | dump | safe }},
+          "item": "{{ site.url }}{{ c.url }}"
+        }{% endfor %}
+      ]
+    }{% endif %}{% if isContent %},
+    {
+      "@type": "TechArticle",
+      "@id": "{{ canonical }}#article",
+      "isPartOf": { "@id": "{{ site.url }}/#website" },
+      "headline": {{ title | dump | safe }},
+      "name": {{ title | dump | safe }},
+      "description": {{ (description or site.description) | dump | safe }},
+      "url": "{{ canonical }}",
+      "mainEntityOfPage": "{{ canonical }}",
+      "inLanguage": "en-US",
+      "image": "{{ ogImage }}",
+      "publisher": { "@id": "{{ site.url }}/#org" },
+      "author": { "@id": "{{ site.url }}/#owner" },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "E-commerce analysts, pricing strategists, Python scraping developers, retail tech teams"
+      },
+      "about": [
+        { "@type": "Thing", "name": "E-commerce price monitoring" },
+        { "@type": "Thing", "name": "Competitor intelligence" },
+        { "@type": "Thing", "name": "Web scraping" },
+        { "@type": "Thing", "name": "Data pipelines" }
+      ]
+    }{% endif %}{% if isHome %},
+    {
+      "@type": "CollectionPage",
+      "@id": "{{ canonical }}#page",
+      "isPartOf": { "@id": "{{ site.url }}/#website" },
+      "url": "{{ canonical }}",
+      "name": {{ site.title | dump | safe }},
+      "description": {{ site.description | dump | safe }},
+      "inLanguage": "en-US",
+      "publisher": { "@id": "{{ site.url }}/#org" }
+    }{% endif %}
+  ]
+}
+</script>

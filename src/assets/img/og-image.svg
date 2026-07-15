@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f7fb"/>
+  <g transform="translate(600 270) scale(4) translate(-32 -32)">
+    <defs>
+      <linearGradient id="a" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#3b3a8c"/>
+        <stop offset="55%" stop-color="#6366f1"/>
+        <stop offset="100%" stop-color="#0e9aa7"/>
+      </linearGradient>
+    </defs>
+    <path d="M34 4 L60 4 L60 30 L33 57 L7 31 Z" fill="url(#a)"/>
+    <circle cx="49" cy="15" r="4.2" fill="#fff"/>
+  </g>
+  <text x="600" y="540" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="56" font-weight="700" fill="#1f2240">Price Monitoring</text>
+  <text x="600" y="590" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="28" fill="#4a4d6b">Competitor Intelligence Workflows</text>
+</svg>

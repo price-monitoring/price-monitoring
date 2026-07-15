@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="{{ (site.locale or 'en-US').split('-')[0] }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {%- set pageTitle = pageTitle or title -%}
+  <title>{% if pageTitle and page.url != "/" %}{{ pageTitle }} · {{ site.shortTitle }}{% elif pageTitle %}{{ pageTitle }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+
+  {# Open Graph #}
+  <meta property="og:type" content="{% if page.url == '/' %}website{% else %}article{% endif %}">
+  <meta property="og:title" content="{{ pageTitle or title or site.title }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:site_name" content="{{ site.shortTitle }}">
+  <meta property="og:image" content="{{ site.url }}/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  {# PWA #}
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="{{ site.themeColor }}">
+  <meta name="color-scheme" content="light">
+
+  {# Icons #}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+
+  {# Apple PWA #}
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="{{ site.shortTitle }}">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="stylesheet" href="/assets/css/tokens.css?v={{ assets.tokensCss }}">
+  <link rel="stylesheet" href="/assets/css/base.css?v={{ assets.baseCss }}">
+  <link rel="stylesheet" href="/assets/css/components.css?v={{ assets.componentsCss }}">
+  <link rel="stylesheet" href="/assets/css/syntax.css?v={{ assets.syntaxCss }}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+
+  <link rel="alternate" type="application/xml" title="Sitemap" href="/sitemap.xml">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+
+  <script type="module" src="/assets/js/main.js?v={{ assets.mainJs }}" defer></script>
+
+  {% include "partials/jsonld.njk" %}
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  {% include "partials/header.njk" %}
+
+  <main id="main">
+    {% block content %}{{ content | safe }}{% endblock %}
+  </main>
+
+  {% include "partials/footer.njk" %}
+</body>
+</html>

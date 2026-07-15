@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+title: Page not found
+description: We couldn't find that page — try the home page or one of the main sections.
+permalink: /404.html
+eleventyExcludeFromCollections: true
+---
+<div class="container container--narrow" style="text-align:center; padding: var(--space-8) 0;">
+  <div style="display:flex; justify-content:center; margin-bottom: var(--space-5);">
+    {% set size = "120" %}{% include "partials/logo.njk" %}
+  </div>
+  <h1 style="background: linear-gradient(120deg, var(--c-primary), var(--c-accent-rose) 65%, var(--c-accent-amber)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;">404 &mdash; page not found</h1>
+  <p class="hero__lede">
+    That URL doesn&rsquo;t exist on this site &mdash; it may have moved, or you may have followed a stale link.
+  </p>
+
+  <div class="hero__ctas" style="margin-top: var(--space-5);">
+    <a class="cta" href="{{ site.url }}/" style="--cta-color: var(--c-primary)">
+      <span class="cta__icon">{% set icon = "home" %}{% include "partials/icons.njk" %}</span>
+      <span>Back to home</span>
+    </a>
+    {% for s in sections %}
+      <a class="cta" href="{{ site.url }}{{ s.url }}" style="--cta-color: {{ s.color }}">
+        <span class="cta__icon">{% set icon = s.icon %}{% include "partials/icons.njk" %}</span>
+        <span>{{ s.short }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</div>

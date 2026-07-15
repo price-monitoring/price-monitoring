@@ -1,0 +1,30 @@
+{% set currentTop = (page.url | default('/')).split('/')[1] %}
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand" href="{{ site.url }}/" aria-label="Home — {{ site.shortTitle }}">
+      {% include "partials/logo.njk" %}
+      <span class="site-header__title">
+        <strong>{{ site.shortTitle }}</strong>
+        <small>Competitor Intelligence Workflows</small>
+      </span>
+    </a>
+    <button class="site-nav__toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Toggle navigation">
+      {% set icon = "menu" %}{% include "partials/icons.njk" %}
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="{{ site.url }}/" {% if page.url == "/" %}aria-current="page"{% endif %}>
+        <span class="site-nav__icon">{% set icon = "home" %}{% include "partials/icons.njk" %}</span>
+        Home
+      </a>
+      {% for s in sections %}
+        <a href="{{ site.url }}{{ s.url }}" {% if currentTop == s.slug %}aria-current="page"{% endif %}
+           style="--cta-color: {{ s.color }}">
+          <span class="site-nav__icon" style="color: {{ s.color }}">
+            {% set icon = s.icon %}{% include "partials/icons.njk" %}
+          </span>
+          {{ s.short }}
+        </a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>

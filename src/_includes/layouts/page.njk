@@ -1,0 +1,29 @@
+---
+layout: layouts/base.njk
+---
+{% set urlParts = (page.url or '').split('/') %}
+{% set topSlug = urlParts[1] %}
+{% set isSectionRoot = (urlParts | length == 3) %}
+{% set sectionMeta = topSlug | sectionMeta %}
+
+<article class="container container--prose">
+  {% include "partials/breadcrumbs.njk" %}
+  <div class="prose">
+    <div class="prose__body">
+      {{ content | safe }}
+
+      {% if isSectionRoot %}
+        {% set kids = collections.allContent | children(page.url) %}
+        {% if kids and kids.length %}
+          <h2 id="in-this-section">In this section</h2>
+          <ul class="article-list">
+            {% for k in kids %}
+              <li><a href="{{ site.url }}{{ k.url }}">{{ k.data.title }}</a></li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+  {% include "partials/related.njk" %}
+</article>

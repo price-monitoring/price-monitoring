@@ -1,0 +1,13 @@
+name = "price-monitoring-org"
+compatibility_date = "2025-05-20"
+
+# Static asset deployment (no Worker code needed for a content site).
+# Wrangler serves files from ./_site, handles content-type negotiation,
+# and falls back to /404.html for unknown paths.
+[assets]
+directory = "./_site"
+not_found_handling = "404-page"
+
+# Workers Observability — opt-in tail logs and CPU metrics in the dashboard.
+[observability]
+enabled = true

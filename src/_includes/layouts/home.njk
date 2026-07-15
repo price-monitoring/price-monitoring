@@ -1,0 +1,96 @@
+---
+layout: layouts/base.njk
+---
+<div class="container">
+  <section class="hero">
+    <div class="hero__logo-wrap">
+      {% set size = "168" %}{% include "partials/logo.njk" %}
+    </div>
+    <h1>E-commerce Price Monitoring &amp; Competitor Intelligence Workflows</h1>
+    <p class="hero__lede">
+      Production-ready guides for engineering teams that build, scale, and maintain price
+      monitoring and competitor intelligence pipelines &mdash; catalog matching, promo parsing,
+      data normalization, anti-bot resilience, and CI/CD reporting that actually survive
+      retailer DOM churn.
+    </p>
+    <p class="hero__lede">
+      Every guide is engineered to drop straight into retail tech workflows: deterministic
+      contracts, observability hooks, and compliance boundaries baked in &mdash; not theory.
+      Four interlinked workstreams take you from raw retailer payloads to automated repricing.
+      Choose one below to dive in.
+    </p>
+
+    <div class="hero__ctas">
+      {% for s in sections %}
+        <a class="cta" href="{{ site.url }}{{ s.url }}" style="--cta-color: {{ s.color }}">
+          <span class="cta__icon">
+            {% set icon = s.icon %}{% include "partials/icons.njk" %}
+          </span>
+          <span>{{ s.short }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section aria-labelledby="content-overview">
+    <h2 id="content-overview">What you&rsquo;ll find on the site</h2>
+    <p class="hero__lede" style="text-align:left;margin-left:0;">
+      Four deeply interlinked workstreams, each with focused articles that drill into the
+      exact configuration, libraries, and trade-offs production retail tech teams need &mdash;
+      from raw retailer payloads through catalog matching and normalization to competitive
+      intelligence and automated repricing.
+    </p>
+
+    <div class="section-grid">
+      {% for s in sections %}
+        {% set kids = collections[s.slug] | children(s.url) %}
+        <a class="section-card" href="{{ site.url }}{{ s.url }}" style="--accent: {{ s.color }}">
+          <span class="section-card__icon">
+            {% set icon = s.icon %}{% include "partials/icons.njk" %}
+          </span>
+          <h3>{{ s.title }}</h3>
+          <p>
+            {% if s.slug == "scraping-data-ingestion-workflows" %}
+              Headless browsers, async pipelines, anti-bot resilience, API fallbacks,
+              compliance boundaries, and high-volume ingestion patterns for retailer data.
+            {% elif s.slug == "data-normalization-promo-parsing-pipelines" %}
+              Currency, tax, shipping, promo logic, statistical outlier detection &mdash;
+              everything between raw payloads and analytics-ready price data.
+            {% elif s.slug == "core-architecture-catalog-matching-fundamentals" %}
+              Catalog schemas, fuzzy matching, taxonomy mapping, and price hierarchy
+              routing that scale into production.
+            {% else %}
+              Price indexing, automated repricing engines, elasticity modeling, MAP-violation
+              detection, anomaly alerting, and reporting on top of clean price data.
+            {% endif %}
+          </p>
+          <span class="section-card__link">
+            Explore {{ s.short }} {% set icon = "arrow-right" %}{% include "partials/icons.njk" %}
+          </span>
+        </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section style="margin: var(--space-8) 0;">
+    <h2>Popular deep-dives</h2>
+    <ul class="article-list">
+      {% set deep = [
+        "/scraping-data-ingestion-workflows/configuring-headless-browsers-for-dynamic-pricing/bypassing-cloudflare-turnstile-with-playwright/",
+        "/core-architecture-catalog-matching-fundamentals/fuzzy-matching-algorithms-for-sku-alignment/implementing-levenshtein-distance-for-product-matching/",
+        "/data-normalization-promo-parsing-pipelines/currency-conversion-exchange-rate-sync/converting-multi-currency-prices-to-base-currency/",
+        "/data-normalization-promo-parsing-pipelines/parsing-complex-promotional-discount-structures/handling-bogo-and-bundle-pricing-in-scraped-data/",
+        "/competitive-price-intelligence-repricing/automated-repricing-rule-engines/rule-based-repricing-logic-in-python/",
+        "/competitive-price-intelligence-repricing/price-positioning-competitive-benchmarking/building-a-competitive-price-index/",
+        "/scraping-data-ingestion-workflows/async-data-pipelines-with-python-scrapy/optimizing-scrapy-for-10k-skus-per-hour/",
+        "/core-architecture-catalog-matching-fundamentals/building-a-unified-product-catalog-schema/how-to-handle-missing-upcs-in-competitor-feeds/"
+      ] %}
+      {% for url in deep %}
+        {% set page_ = collections.allContent | findByUrl(url) %}
+        {% if page_ %}
+          <li><a href="{{ site.url }}{{ page_.url }}">{{ page_.data.title }}</a></li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </section>
+</div>

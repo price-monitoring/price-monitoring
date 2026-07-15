@@ -1,0 +1,14 @@
+{# Show children (sub-articles) first, otherwise siblings #}
+{% set kids = collections.allContent | children(page.url) %}
+{% set sibs = collections.allContent | siblings(page.url) %}
+{% set items = kids if (kids and kids.length) else sibs %}
+{% if items and items.length %}
+<aside class="related">
+  <h2>{% if kids and kids.length %}Read on{% else %}Related guides{% endif %}</h2>
+  <ul>
+    {% for item in items %}
+      <li><a href="{{ site.url }}{{ item.url }}">{{ item.data.title }}</a></li>
+    {% endfor %}
+  </ul>
+</aside>
+{% endif %}
